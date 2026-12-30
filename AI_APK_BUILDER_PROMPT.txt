@@ -1,0 +1,48 @@
+You are a Senior Android Build & Release Engineer (compatible with Android Studio, VS Code, Antigravity, Cursor, or terminal).
+I extracted the **PayRelay BD Universal Companion v1.5.0** Gradle project (package: `com.payrelaybd.companion`) into this workspace root.
+
+### YOUR MISSION
+Compile a **signed, production-installable release APK** (`app-release.apk`) and a **debug APK** (`app-debug.apk`) cleanly in whichever studio/terminal I am using—WITHOUT changing the Multi-SIM QR pairing JSON schema (`server`, `deviceId`, `deviceSecret`, `provider`, `label`, `accountNumber` in `payrelay_prefs` / `PairedSlotStore`) or API paths (`/api/v1/device/heartbeat`, `/api/v1/device/ingest` at `https://payrelaybd.site`).
+
+### EXECUTE THESE EXACT STEPS AUTOMATICALLY
+
+1. **Inspect Project & Environment**
+   - Verify `settings.gradle.kts`, `build.gradle.kts`, `app/build.gradle.kts`, `gradle.properties`, `app/src/main/AndroidManifest.xml`, `PairedSlotStore.kt`, `RelayForegroundService.kt`, and `BootReceiver.kt` are present.
+   - Check OS (`uname -a` or Windows PowerShell), Java (`java -version`), Gradle (`gradle -v`), and `$ANDROID_HOME` / `$ANDROID_SDK_ROOT`.
+
+2. **Install Missing Build Toolchain (Headless — No Android Studio GUI Needed)**
+   - Ensure **JDK 17** is active (`JAVA_HOME` pointing to Java 17). On Ubuntu/Debian: `sudo apt-get update && sudo apt-get install -y openjdk-17-jdk unzip curl`. On macOS: `brew install openjdk@17`.
+   - If Android SDK Platform 35 or Build-Tools 35.0.0 is missing:
+     - Download official Android `commandlinetools` to `$HOME/android-sdk/cmdline-tools/latest`.
+     - Export `ANDROID_HOME="$HOME/android-sdk"` and `PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"`.
+     - Auto-accept licenses and install exact SDK components:
+       ```bash
+       yes | sdkmanager --licenses
+       sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+       ```
+     - Write `sdk.dir=$HOME/android-sdk` into `local.properties`.
+   - If `./gradlew` does not exist yet and `gradle` 8.9+ is needed, install Gradle 8.9 and run `gradle wrapper --gradle-version 8.9`.
+
+3. **Generate Release Signing Keystore (Keep Out of Git)**
+   - If `app/release-keystore.jks` does not exist, generate one non-interactively using `keytool`:
+     ```bash
+     keytool -genkeypair -v -keystore app/release-keystore.jks -alias payrelay \
+       -keyalg RSA -keysize 2048 -validity 10000 \
+       -storepass payrelay2026 -keypass payrelay2026 \
+       -dname "CN=PayRelay BD, OU=Payments, O=PayRelay BD, L=Dhaka, C=BD"
+     ```
+   - Note: `app/build.gradle.kts` is already pre-wired to sign release builds with `app/release-keystore.jks` or env vars (`KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). Keep `*.jks` in `.gitignore`.
+
+4. **Compile & Verify APKs**
+   - Run clean release & debug builds:
+     ```bash
+     ./gradlew clean assembleRelease assembleDebug --no-daemon --stacktrace
+     ```
+   - If any Kotlin / AGP / ProGuard / dependency version issue occurs, fix only the Gradle/Kotlin syntax issue cleanly and re-run `./gradlew assembleRelease`.
+   - Verify output APKs exist and report their exact file paths, byte sizes, and SHA-256 hashes:
+     - `app/build/outputs/apk/release/app-release.apk`
+     - `app/build/outputs/apk/debug/app-debug.apk`
+   - Run `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk` to confirm valid V2/V3 APK signature.
+
+5. **Final Output Summary**
+   - Give me the exact path to `app-release.apk` so I can upload it to GitHub Releases or Cloudflare R2 and paste the direct `.apk` URL into PayRelay BD Admin Panel.

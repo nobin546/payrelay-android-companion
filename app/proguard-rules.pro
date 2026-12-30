@@ -1,0 +1,3 @@
+-keep class com.payrelaybd.companion.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
