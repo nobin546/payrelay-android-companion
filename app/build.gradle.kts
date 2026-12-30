@@ -11,8 +11,8 @@ android {
         applicationId = "com.payrelaybd.companion"
         minSdk = 24
         targetSdk = 35
-        versionCode = 15
-        versionName = "1.5.0-universal"
+        versionCode = 20
+        versionName = "2.0.0-universal"
     }
 
     signingConfigs {

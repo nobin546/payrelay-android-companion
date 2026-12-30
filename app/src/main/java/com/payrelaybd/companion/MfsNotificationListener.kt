@@ -17,10 +17,19 @@ class MfsNotificationListener : NotificationListenerService() {
         if (!targetPackages.contains(sbn.packageName)) return
         val extras = sbn.notification.extras
         val title = extras.getString("android.title") ?: ""
-        val text = extras.getCharSequence("android.text")?.toString() ?: ""
+        val bigText = extras.getCharSequence("android.bigText")?.toString() ?: ""
+        val shortText = extras.getCharSequence("android.text")?.toString() ?: ""
+        val text = if (bigText.length >= shortText.length) bigText else shortText
         if (text.isBlank()) return
 
-        val senderId = title.ifBlank { sbn.packageName }
+        val appTag = when (sbn.packageName) {
+            "com.bKash.customerapp" -> "bKash App"
+            "com.konasl.nagad" -> "Nagad App"
+            "com.dbbl.mbs.apps.main" -> "Rocket App"
+            "com.ucb.upay" -> "Upay App"
+            else -> sbn.packageName
+        }
+        val senderId = if (title.isNotBlank()) "[$appTag] $title" else appTag
         val combined = "$title $text".trim()
         // Strictly drop OTP / PIN alerts locally on-device
         if (PairedSlotStore.isOtpOrPinMessage(senderId, combined)) return
