@@ -67,7 +67,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvMessagesEmpty: TextView
 
     private var activeTabIndex = 0
-    private val client = OkHttpClient()
 
     private val qrLauncher = registerForActivityResult(ScanContract()) { result ->
         val raw = result.contents ?: return@registerForActivityResult
