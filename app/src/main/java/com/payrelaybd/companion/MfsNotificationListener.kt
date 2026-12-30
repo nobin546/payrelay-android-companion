@@ -34,6 +34,14 @@ class MfsNotificationListener : NotificationListenerService() {
         // Strictly drop OTP / PIN alerts locally on-device
         if (PairedSlotStore.isOtpOrPinMessage(senderId, combined)) return
 
+        // Drop empty app summary banners without currency amount/TrxID (e.g. "Received Money 03:35am 31/12/2026")
+        val withoutTimestamps = combined
+            .replace(Regex("\\d{1,2}:\\d{2}\\s*(?:am|pm)?", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}"), "")
+        val hasTxContent = Regex("(?:tk|bdt|\\u09F3|টাকা|trxid|txnid|transaction)", RegexOption.IGNORE_CASE)
+            .containsMatchIn(withoutTimestamps)
+        if (!hasTxContent) return
+
         val workData = workDataOf(
             "senderId" to senderId,
             "rawBody" to combined,

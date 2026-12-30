@@ -72,6 +72,64 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- Auto Bangla Setup Checklist Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardChecklist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="#EFF6FF"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#BFDBFE"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvChecklistTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="বাংলা সেটআপ চেকলিস্ট (ধাপে ধাপে)"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <Button
+                                android:id="@+id/btnGuideHome"
+                                style="@style/Widget.Material3.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="A-to-Z গাইড"
+                                android:textAllCaps="false"
+                                android:textColor="#0066FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvChecklistBody"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:lineSpacingExtra="4dp"
+                            android:text="সেটআপ লোড হচ্ছে..."
+                            android:textColor="#334155"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -453,6 +511,88 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Open App Info (Allow Restricted Settings)"
+                            android:textAllCaps="false"
+                            android:textColor="#0066FF" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="14dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Contact &amp; Support (সরাসরি সহায়তা)"
+                            android:textColor="#0F172A"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="কোনো সমস্যায় বা সেটআপ সহায়তায় সরাসরি অ্যাপ থেকেই সাপোর্ট টিকেট বা মেসেজ করুন:"
+                            android:textColor="#64748B"
+                            android:textSize="12sp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSupportTickets"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_marginTop="10dp"
+                            android:backgroundTint="#0066FF"
+                            android:text="Open Live Support Tickets (Dashboard)"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            app:cornerRadius="10dp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSupportWhatsapp"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="6dp"
+                            android:text="WhatsApp Support"
+                            android:textAllCaps="false"
+                            android:textColor="#059669"
+                            android:visibility="gone"
+                            app:cornerRadius="10dp"
+                            app:strokeColor="#059669" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSupportTelegram"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="6dp"
+                            android:text="Telegram Support"
+                            android:textAllCaps="false"
+                            android:textColor="#0284C7"
+                            android:visibility="gone"
+                            app:cornerRadius="10dp"
+                            app:strokeColor="#0284C7" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSupportEmail"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Email Support"
+                            android:textAllCaps="false"
+                            android:textColor="#0F172A"
+                            android:visibility="gone" />
+                        <Button
+                            android:id="@+id/btnGuideSettings"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="সম্পূর্ণ বাংলা A-to-Z সেটআপ গাইড পড়ুন"
                             android:textAllCaps="false"
                             android:textColor="#0066FF" />
                     </LinearLayout>
