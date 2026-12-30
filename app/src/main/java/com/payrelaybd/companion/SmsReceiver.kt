@@ -47,7 +47,10 @@ class SmsReceiver : BroadcastReceiver() {
 
     private fun isMfsCandidate(sender: String, body: String): Boolean {
         val hay = "$sender $body".lowercase()
-        val keywords = listOf("bkash", "nagad", "16216", "rocket", "upay", "trxid", "txnid")
+        val keywords = listOf(
+            "bkash", "nagad", "16167", "16216", "16268", "rocket", "dbbl", "upay",
+            "trxid", "txnid", "বিকাশ", "নগদ", "রকেট", "উপায়", "উপায়", "টাকা"
+        )
         return keywords.any { hay.contains(it) }
     }
 }

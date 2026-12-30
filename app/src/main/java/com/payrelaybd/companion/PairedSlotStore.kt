@@ -137,10 +137,10 @@ object PairedSlotStore {
     fun detectProviderHint(sender: String, body: String): String {
         val hay = "$sender $body".lowercase()
         return when {
-            hay.contains("bkash") -> "BKASH"
-            hay.contains("nagad") -> "NAGAD"
-            hay.contains("16216") || hay.contains("rocket") || hay.contains("dbbl") -> "ROCKET"
-            hay.contains("upay") -> "UPAY"
+            hay.contains("bkash") || hay.contains("বিকাশ") -> "BKASH"
+            hay.contains("nagad") || hay.contains("16167") || hay.contains("নগদ") -> "NAGAD"
+            hay.contains("16216") || hay.contains("rocket") || hay.contains("dbbl") || hay.contains("রকেট") -> "ROCKET"
+            hay.contains("upay") || hay.contains("16268") || hay.contains("উপায়") || hay.contains("উপায়") -> "UPAY"
             else -> "ANY"
         }
     }
